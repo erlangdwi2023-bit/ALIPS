@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALIPS — Advanced Laboratory IPS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="showPage('beranda')">
+        <span class="logo-badge">A</span>
+        <span class="logo-text">ALIPS</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" onclick="showPage('beranda')" data-page="beranda" class="nav-link active">Beranda</a></li>
+        <li><a href="#" onclick="showPage('ruang-baca')" data-page="ruang-baca" class="nav-link">Ruang Baca</a></li>
+        <li><a href="#" onclick="showPage('ruang-guru')" data-page="ruang-guru" class="nav-link">Ruang Guru</a></li>
+        <li><a href="#" onclick="showPage('peta')" data-page="peta" class="nav-link">Peta Interaktif</a></li>
+        <li><a href="#" onclick="showPage('asesmen')" data-page="asesmen" class="nav-link">Asesmen</a></li>
+        <li><a href="#" onclick="showPage('tentang')" data-page="tentang" class="nav-link">Tentang</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================== PAGE: BERANDA ======================== -->
+  <div id="page-beranda" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-orb orb1"></div>
+        <div class="hero-orb orb2"></div>
+        <div class="hero-orb orb3"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">✦ Laboratorium Digital IPS</div>
+        <h1 class="hero-title">
+          Belajar IPS<br>
+          <em>Lebih Hidup.</em>
+        </h1>
+        <p class="hero-desc">
+          ALIPS adalah ruang belajar digital IPS untuk SMP kelas VII — menggabungkan bacaan kaya, peta interaktif Yogyakarta, dan AI untuk guru.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="showPage('ruang-baca')">
+            <span>Masuk Ruang Baca</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn-outline" onclick="showPage('peta')">
+            <span>Jelajahi Peta</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card card-float">
+          <div class="hcard-icon">📖</div>
+          <div class="hcard-label">Ruang Baca</div>
+          <div class="hcard-sub">Materi kelas 7</div>
+        </div>
+        <div class="hero-card card-float2">
+          <div class="hcard-icon">🗺️</div>
+          <div class="hcard-label">Peta Interaktif</div>
+          <div class="hcard-sub">Yogyakarta</div>
+        </div>
+        <div class="hero-card card-float3">
+          <div class="hcard-icon">🤖</div>
+          <div class="hcard-label">AI Guru</div>
+          <div class="hcard-sub">Buat modul ajar</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CP BANNER -->
+    <section class="cp-banner">
+      <div class="container">
+        <p class="cp-label">Capaian Pembelajaran</p>
+        <p class="cp-text">Peserta didik memahami keberagaman kondisi geografis Indonesia, konektivitas antarruang terhadap pemanfaatan dan pelestarian sumber daya alam, serta dampak perubahan iklim terhadap kehidupan masyarakat dalam konteks <strong>SDGs lokal, regional, dan global</strong>.</p>
+      </div>
+    </section>
+
+    <!-- FITUR UTAMA -->
+    <section class="features-section">
+      <div class="container">
+        <div class="section-label">Fitur Utama</div>
+        <h2 class="section-title">Semua yang Kamu Butuhkan</h2>
+        <div class="features-grid">
+
+          <div class="feature-card" onclick="showPage('ruang-baca')">
+            <div class="fc-top">
+              <div class="fc-icon" style="background:var(--c-green-soft)">📚</div>
+              <div class="fc-arrow">→</div>
+            </div>
+            <h3>Ruang Baca</h3>
+            <p>Materi IPS kelas 7, artikel, infografis, glosarium, dan kuis pemahaman dalam satu tempat.</p>
+            <div class="fc-tags">
+              <span>Kelas 7</span><span>PDF</span><span>Kuis</span>
+            </div>
+          </div>
+
+          <div class="feature-card" onclick="showPage('ruang-guru')">
+            <div class="fc-top">
+              <div class="fc-icon" style="background:var(--c-gold-soft)">🧑‍🏫</div>
+              <div class="fc-arrow">→</div>
+            </div>
+            <h3>Ruang Guru</h3>
+            <p>Generator modul ajar berbantuan AI. Masukkan topik, AI menyusun modul Kurikulum Merdeka siap pakai.</p>
+            <div class="fc-tags">
+              <span>AI</span><span>Modul Ajar</span><span>LKPD</span>
+            </div>
+          </div>
+
+          <div class="feature-card" onclick="showPage('peta')">
+            <div class="fc-top">
+              <div class="fc-icon" style="background:var(--c-brown-soft)">🗺️</div>
+              <div class="fc-arrow">→</div>
+            </div>
+            <h3>Peta Interaktif</h3>
+            <p>Jelajahi situs sejarah dan budaya Yogyakarta langsung di peta digital. Klik untuk lihat info lengkap.</p>
+            <div class="fc-tags">
+              <span>Sejarah</span><span>Geografi</span><span>Yogyakarta</span>
+            </div>
+          </div>
+
+          <div class="feature-card" onclick="showPage('asesmen')">
+            <div class="fc-top">
+              <div class="fc-icon" style="background:var(--c-blue-soft)">📝</div>
+              <div class="fc-arrow">→</div>
+            </div>
+            <h3>Asesmen</h3>
+            <p>Kuis pilihan ganda, isian singkat, dan benar/salah untuk mengukur pemahaman materi IPS.</p>
+            <div class="fc-tags">
+              <span>Kuis</span><span>Evaluasi</span><span>Skor</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="advantage-section">
+      <div class="container">
+        <div class="adv-grid">
+          <div class="adv-text">
+            <div class="section-label">Keunggulan ALIPS</div>
+            <h2>Belajar IPS<br>Cara yang Berbeda</h2>
+            <ul class="adv-list">
+              <li><span class="adv-bullet">✦</span> Konten lokal Yogyakarta yang kontekstual</li>
+              <li><span class="adv-bullet">✦</span> AI membantu guru membuat modul lebih cepat</li>
+              <li><span class="adv-bullet">✦</span> Peta interaktif berbasis lokasi nyata</li>
+              <li><span class="adv-bullet">✦</span> Satu platform untuk siswa dan guru</li>
+              <li><span class="adv-bullet">✦</span> Cocok untuk belajar mandiri maupun di kelas</li>
+            </ul>
+            <button class="btn-primary" onclick="showPage('tentang')">Selengkapnya tentang ALIPS</button>
+          </div>
+          <div class="adv-visual">
+            <div class="adv-stat"><span class="stat-num">3</span><span class="stat-lbl">Tema IPS<br>Utama</span></div>
+            <div class="adv-stat"><span class="stat-num">13+</span><span class="stat-lbl">Lokasi Sejarah<br>Yogyakarta</span></div>
+            <div class="adv-stat"><span class="stat-num">AI</span><span class="stat-lbl">Powered<br>Modul Ajar</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="logo-badge sm">A</span>
+            <span class="logo-text">ALIPS</span>
+          </div>
+          <p class="footer-slogan">Laboratorium Digital IPS untuk Belajar, Menjelajah, dan Berkreasi</p>
+          <p class="footer-copy">© 2025 ALIPS — Advanced Laboratory IPS. Untuk SMP Kelas VII.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ======================== PAGE: RUANG BACA ======================== -->
+  <div id="page-ruang-baca" class="page">
+    <div class="inner-hero">
+      <div class="container">
+        <div class="section-label">Ruang Baca</div>
+        <h1>Materi IPS Kelas 7</h1>
+        <p>Pilih topik yang ingin kamu pelajari. Tersedia bacaan, rangkuman, dan kuis singkat.</p>
+      </div>
+    </div>
+
+  <!-- ======================== PAGE: MATERI ======================== -->
+  <div id="page-materi" class="page">
+    <div class="inner-hero blue">
+      <div class="container">
+        <button class="btn-outline sm" onclick="showPage('ruang-baca')">
+          ← Kembali ke Ruang Baca
+        </button>
+      </div>
+    </div>
+    <div class="container page-body">
+      <div id="materiPageContent"></div>
+    </div>
+  </div>
+
+    <div class="container page-body">
+      <!-- Search & Filter -->
+      <div class="rb-toolbar">
+        <div class="rb-search">
+          <span class="rb-search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Cari materi..." oninput="filterMateri()" />
+        </div>
+        <div class="rb-filters">
+          <button class="filter-btn active" onclick="setFilter('semua', this)">Semua</button>
+          <button class="filter-btn" onclick="setFilter('lingkungan', this)">Lingkungan</button>
+          <button class="filter-btn" onclick="setFilter('pelestarian', this)">Pelestarian</button>
+          <button class="filter-btn" onclick="setFilter('pembangunan', this)">Pembangunan</button>
+        </div>
+      </div>
+
+      <!-- Materi List -->
+      <div class="materi-grid" id="materiGrid">
+
+        <div class="materi-card" data-kategori="lingkungan" data-id="1">
+          <div class="mc-header">
+            <span class="mc-num">1</span>
+            <span class="mc-tag">Lingkungan</span>
+          </div>
+          <h3>Berkenalan dengan Lingkungan Sekitar</h3>
+          <p>Mengenal alam dan masyarakat di sekitar sebagai dasar pemahaman IPS.</p>
+          <div class="mc-sub">
+            <span>📌 Berkenalan dengan Alam</span>
+            <span>📌 Berkenalan dengan Masyarakat</span>
+          </div>
+          <button class="btn-read" onclick="openMateri(1)">Baca Materi</button>
+        </div>
+
+        <div class="materi-card" data-kategori="pelestarian" data-id="2">
+          <div class="mc-header">
+            <span class="mc-num">2</span>
+            <span class="mc-tag">Pelestarian</span>
+          </div>
+          <h3>Pembiasaan Diri untuk Melestarikan Lingkungan</h3>
+          <p>Langkah nyata menjaga sumber daya udara, air, dan tanah untuk masa depan.</p>
+          <div class="mc-sub">
+            <span>📌 Sumber Daya Udara</span>
+            <span>📌 Sumber Daya Air</span>
+            <span>📌 Sumber Daya Tanah</span>
+          </div>
+          <button class="btn-read" onclick="openMateri(2)">Baca Materi</button>
+        </div>
+
+        <div class="materi-card" data-kategori="pembangunan" data-id="3">
+          <div class="mc-header">
+            <span class="mc-num">3</span>
+            <span class="mc-tag">Pembangunan</span>
+          </div>
+          <h3>Pembangunan Berkelanjutan dan Kelangkaan</h3>
+          <p>Memahami konsep SDGs, karakteristik pembangunan, dan isu kelangkaan sumber daya.</p>
+          <div class="mc-sub">
+            <span>📌 Pembangunan Berkelanjutan</span>
+            <span>📌 Karakteristik & Tujuan SDGs</span>
+          </div>
+          <button class="btn-read" onclick="openMateri(3)">Baca Materi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Baca Materi -->
+    <div id="materiModal" class="modal-overlay" onclick="closeMateri(event)">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeMateri()">✕</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======================== PAGE: RUANG GURU ======================== -->
+  <div id="page-ruang-guru" class="page">
+    <div class="inner-hero gold">
+      <div class="container">
+        <div class="section-label">Ruang Guru</div>
+        <h1>Generator Modul Ajar AI</h1>
+        <p>Masukkan topik dan preferensi, AI akan menyusun rancangan modul ajar Kurikulum Merdeka untuk Anda.</p>
+      </div>
+    </div>
+
+    <div class="container page-body">
+      <div class="guru-layout">
+
+        <!-- FORM -->
+        <div class="guru-form-panel">
+          <div class="form-section">
+            <label>Topik / Judul Materi <span class="req">*</span></label>
+            <input type="text" id="topikInput" placeholder="Contoh: Sejarah Kerajaan Mataram Islam di Yogyakarta" class="input-field" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-section">
+              <label>Kelas</label>
+              <select class="input-field" id="kelasSelect">
+                <option>Kelas 7</option>
+              </select>
+            </div>
+            <div class="form-section">
+              <label>Fokus Materi</label>
+              <select class="input-field" id="fokusSelect">
+                <option value="sejarah">Sejarah</option>
+                <option value="geografi">Geografi</option>
+                <option value="ekonomi">Ekonomi</option>
+                <option value="sosiologi">Sosiologi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label>Alokasi Waktu</label>
+            <select class="input-field" id="waktuSelect">
+              <option>2 x 40 menit</option>
+              <option>3 x 40 menit</option>
+              <option>4 x 40 menit</option>
+            </select>
+          </div>
+
+          <div class="form-section">
+            <label>Komponen Modul</label>
+            <div class="checkbox-group">
+              <label class="cb-label"><input type="checkbox" checked id="cb-cp"> Capaian & Tujuan Pembelajaran</label>
+              <label class="cb-label"><input type="checkbox" checked id="cb-ak"> Aktivitas Pembelajaran</label>
+              <label class="cb-label"><input type="checkbox" checked id="cb-as"> Asesmen</label>
+              <label class="cb-label"><input type="checkbox" id="cb-lk"> Lembar Kerja Peserta Didik (LKPD)</label>
+            </div>
+          </div>
+
+          <button class="btn-primary full" id="generateBtn" onclick="generateModul()">
+            <span id="generateBtnText">✨ Buat Modul dengan AI</span>
+          </button>
+        </div>
+
+        <!-- OUTPUT -->
+        <div class="guru-output-panel">
+          <div class="output-header">
+            <span>Hasil Modul Ajar</span>
+            <button class="btn-outline sm" id="downloadBtn" onclick="downloadModul()" style="display:none">⬇ Unduh</button>
+          </div>
+          <div id="modulOutput" class="modul-output">
+            <div class="output-placeholder">
+              <div class="ph-icon">📋</div>
+              <p>Hasil modul ajar akan muncul di sini setelah Anda klik <strong>"Buat Modul dengan AI"</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== PAGE: PETA ======================== -->
+  <div id="page-peta" class="page">
+    <div class="inner-hero brown">
+      <div class="container">
+        <div class="section-label">Peta Interaktif</div>
+        <h1>Jelajahi Yogyakarta</h1>
+        <p>Klik titik lokasi pada peta untuk melihat sejarah, budaya, dan kaitannya dengan materi IPS.</p>
+      </div>
+    </div>
+
+    <div class="peta-layout">
+      <div id="map"></div>
+      <div class="peta-panel" id="petaPanel">
+        <div class="peta-placeholder">
+          <div class="ph-icon">🗺️</div>
+          <h3>Pilih Lokasi</h3>
+          <p>Klik salah satu pin di peta untuk melihat informasi sejarah dan koneksinya dengan materi IPS.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== PAGE: ASESMEN ======================== -->
+  <div id="page-asesmen" class="page">
+    <div class="inner-hero blue">
+      <div class="container">
+        <div class="section-label">Asesmen Pembelajaran</div>
+        <h1>Uji Pemahamanmu</h1>
+        <p>Pilih topik kuis dan jawab soal-soal untuk mengukur pemahaman materi IPS kamu.</p>
+      </div>
+    </div>
+
+    <div class="container page-body">
+      <div id="quizMenu" class="quiz-menu">
+        <h2>Pilih Topik Kuis</h2>
+        <div class="quiz-topic-grid">
+          <div class="quiz-topic-card" onclick="startQuiz('lingkungan')">
+            <div class="qt-icon">🌿</div>
+            <h3>Lingkungan Sekitar</h3>
+            <p>5 soal · Pilihan Ganda</p>
+          </div>
+          <div class="quiz-topic-card" onclick="startQuiz('pelestarian')">
+            <div class="qt-icon">💧</div>
+            <h3>Pelestarian Lingkungan</h3>
+            <p>5 soal · Benar/Salah + PG</p>
+          </div>
+          <div class="quiz-topic-card" onclick="startQuiz('sdgs')">
+            <div class="qt-icon">🌍</div>
+            <h3>SDGs & Pembangunan</h3>
+            <p>5 soal · Pilihan Ganda</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizContainer" class="quiz-container" style="display:none">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="progressFill"></div>
+        </div>
+        <div class="quiz-meta">
+          <span id="quizTopic"></span>
+          <span id="quizCounter"></span>
+        </div>
+        <div id="quizQuestion" class="quiz-question"></div>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="quiz-feedback" style="display:none"></div>
+        <button id="nextBtn" class="btn-primary" onclick="nextQuestion()" style="display:none">Soal Berikutnya →</button>
+      </div>
+
+      <div id="quizResult" class="quiz-result" style="display:none">
+        <div class="result-icon" id="resultIcon"></div>
+        <h2 id="resultTitle"></h2>
+        <p id="resultDesc"></p>
+        <div class="result-score" id="resultScore"></div>
+        <button class="btn-primary" onclick="resetQuiz()">Coba Topik Lain</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== PAGE: TENTANG ======================== -->
+  <div id="page-tentang" class="page">
+    <div class="inner-hero">
+      <div class="container">
+        <div class="section-label">Tentang ALIPS</div>
+        <h1>Mengenal ALIPS</h1>
+        <p>Advanced Laboratory IPS — platform digital yang mengubah cara belajar IPS di SMP.</p>
+      </div>
+    </div>
+
+    <div class="container page-body">
+      <div class="tentang-grid">
+
+        <div class="tentang-block">
+          <h2>Apa itu ALIPS?</h2>
+          <p>ALIPS atau <strong>Advanced Laboratory IPS</strong> adalah website pembelajaran digital yang dirancang untuk mendukung pembelajaran Ilmu Pengetahuan Sosial di tingkat SMP. Website ini menggabungkan bahan bacaan, teknologi AI, dan peta interaktif agar pembelajaran IPS menjadi lebih kontekstual, visual, dan interaktif.</p>
+        </div>
+
+        <div class="tentang-block">
+          <h2>Tujuan</h2>
+          <ul class="tentang-list">
+            <li>Menyediakan bahan bacaan IPS digital yang lengkap dan mudah diakses</li>
+            <li>Membantu guru membuat modul ajar dengan bantuan AI secara cepat</li>
+            <li>Mengenalkan sejarah dan budaya Yogyakarta melalui peta interaktif</li>
+            <li>Membuat pembelajaran IPS lebih visual, eksploratif, dan menyenangkan</li>
+          </ul>
+        </div>
+
+        <div class="tentang-block">
+          <h2>Untuk Peserta Didik</h2>
+          <ul class="tentang-list">
+            <li>Membaca materi di Ruang Baca kapan saja</li>
+            <li>Menjelajahi peta interaktif sejarah Yogyakarta</li>
+            <li>Mengerjakan kuis dan asesmen mandiri</li>
+            <li>Mengunduh bahan belajar dalam format PDF</li>
+          </ul>
+        </div>
+
+        <div class="tentang-block">
+          <h2>Untuk Guru</h2>
+          <ul class="tentang-list">
+            <li>Membuat modul ajar Kurikulum Merdeka dengan AI</li>
+            <li>Mengatur fokus materi: sejarah, geografi, ekonomi, sosiologi</li>
+            <li>Menyusun asesmen dan LKPD secara otomatis</li>
+            <li>Menyimpan dan mengunduh modul yang sudah dibuat</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="slogan-wall">
+        <div class="sw-item">"Belajar IPS Lebih Interaktif bersama ALIPS"</div>
+        <div class="sw-item">"Membaca, Menjelajah, dan Memahami IPS"</div>
+        <div class="sw-item active">"Laboratorium Digital IPS untuk Belajar, Menjelajah, dan Berkreasi"</div>
+        <div class="sw-item">"Dari Ruang Baca ke Dunia Nyata bersama ALIPS"</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
